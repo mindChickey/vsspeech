@@ -266,6 +266,17 @@ export class VsSpeechViewProvider implements vscode.WebviewViewProvider {
     });
 
     window.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (event.key === 'r' || event.key === 'R') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) {
+          replayLatest();
+        }
+        return;
+      }
       if (event.code !== 'Space' && event.key !== ' ') {
         return;
       }
@@ -389,6 +400,29 @@ export class VsSpeechViewProvider implements vscode.WebviewViewProvider {
         pending.catch(() => setPlaying(''));
       }
       setPlaying(id);
+    }
+
+    function replayLatest() {
+      let latestId = '';
+      let latestCard = null;
+      for (const [id, card] of cards) {
+        if (card.audioUri) {
+          latestId = id;
+          latestCard = card;
+        }
+      }
+      if (!latestCard) {
+        return;
+      }
+      if (playingId === latestId) {
+        player.currentTime = 0;
+        const pending = player.play();
+        if (pending && typeof pending.catch === 'function') {
+          pending.catch(() => setPlaying(''));
+        }
+        return;
+      }
+      togglePlay(latestId, latestCard);
     }
 
     function removeCard(id) {
