@@ -137,13 +137,10 @@ export class VsSpeechViewProvider implements vscode.WebviewViewProvider {
     font-family: var(--vscode-font-family);
     font-size: var(--vscode-font-size);
   }
-  .focus-line {
-    flex: 0 0 2px;
-    height: 2px;
-    background: var(--vscode-widget-border, transparent);
-  }
-  body.focused .focus-line {
-    background: var(--vscode-focusBorder);
+  body.focused #record {
+    box-shadow:
+      0 0 0 2px var(--vscode-sideBar-background),
+      0 0 0 5px var(--vscode-focusBorder);
   }
   .status, .hint, .clip-status {
     height: 1.4em;
@@ -229,7 +226,6 @@ export class VsSpeechViewProvider implements vscode.WebviewViewProvider {
 </style>
 </head>
 <body>
-  <div class="focus-line"></div>
   <p class="status" id="status"></p>
   <p class="hint" title="点击此页面，出现高亮后按空格开始，再按空格结束。识别这一句时可以按空格录下一句。">点击此页面，出现高亮后按空格开始，再按空格结束。识别这一句时可以按空格录下一句。</p>
   <div class="list" id="list">
